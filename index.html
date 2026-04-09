@@ -768,10 +768,7 @@
         mozallowfullscreen="false"
         loading="eager">
       </iframe>
-      <div class="tour-fallback" id="fallback-usp">
-        <p>Virtual Tour tidak dapat dimuat di sini.<br>Buka langsung untuk pengalaman penuh.</p>
-        <a href="https://tour.panoee.net/vivid-pals-carwash" target="_blank">Buka Virtual Tour →</a>
-      </div>
+
     </div>
   </div>
 </section>
@@ -791,10 +788,7 @@
       mozallowfullscreen="false"
       loading="eager">
     </iframe>
-    <div class="tour-fallback" id="fallback-main">
-      <p>Virtual Tour tidak dapat ditampilkan karena halaman dibuka dari file lokal.<br><br>Deploy ke GitHub Pages atau buka link di bawah untuk melihat tour secara langsung.</p>
-      <a href="https://tour.panoee.net/vivid-pals-carwash" target="_blank">Buka Virtual Tour →</a>
-    </div>
+
     <div class="tour-meta">
       <div class="tour-meta-left">
         <div class="tour-live-dot"></div>
@@ -946,38 +940,7 @@
   }, { threshold: 0.1 });
   document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
 
-  // Detect iframe CSP block — show fallback if load fails
-  function checkIframe(iframeId, fallbackId) {
-    var iframe = document.getElementById(iframeId);
-    var fallback = document.getElementById(fallbackId);
-    if (!iframe || !fallback) return;
-    var timer = setTimeout(function() {
-      try {
-        var doc = iframe.contentDocument || iframe.contentWindow.document;
-        if (!doc || doc.URL === 'about:blank') throw new Error('blocked');
-      } catch(e) {
-        iframe.style.display = 'none';
-        fallback.style.display = 'flex';
-      }
-    }, 3000);
-    iframe.addEventListener('load', function() {
-      clearTimeout(timer);
-      try {
-        var doc = iframe.contentDocument || iframe.contentWindow.document;
-        if (!doc || doc.body === null) throw new Error('blocked');
-      } catch(e) {
-        iframe.style.display = 'none';
-        fallback.style.display = 'flex';
-      }
-    });
-    iframe.addEventListener('error', function() {
-      clearTimeout(timer);
-      iframe.style.display = 'none';
-      fallback.style.display = 'flex';
-    });
-  }
-  checkIframe('tour-usp', 'fallback-usp');
-  checkIframe('tour-embeded', 'fallback-main');
+
 
   // enables gyroscope on mobile
   var pano_iframe_name = "tour-embeded";
