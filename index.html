@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vivid — Visual Content for Property & Business</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0e0e0e;
+    --ink-2: #3a3a3a;
+    --ink-3: #888;
+    --paper: #f7f5f0;
+    --white: #ffffff;
+    --accent: #e8500a;
+    --accent-2: #ff7a3d;
+    --gold: #c9a84c;
+    --border: rgba(14,14,14,0.1);
+    --border-strong: rgba(14,14,14,0.18);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* NOISE TEXTURE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 2.5rem;
+    border-bottom: 1px solid transparent;
+    transition: all 0.3s;
+  }
+  nav.scrolled {
+    background: rgba(247,245,240,0.92);
+    backdrop-filter: blur(12px);
+    border-color: var(--border);
+  }
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.5rem;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .logo span { color: var(--accent); }
+  .nav-links { display: flex; align-items: center; gap: 2rem; }
+  .nav-links a {
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: var(--ink-2);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-cta {
+    background: var(--ink) !important;
+    color: var(--paper) !important;
+    padding: 0.5rem 1.25rem;
+    border-radius: 100px;
+    font-size: 0.8125rem !important;
+    font-weight: 500 !important;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--accent) !important; color: var(--white) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 2.5rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+  .hero-bg-circle {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+  }
+  .hero-bg-circle.c1 {
+    width: 600px; height: 600px;
+    top: -200px; right: -100px;
+    background: rgba(232,80,10,0.12);
+  }
+  .hero-bg-circle.c2 {
+    width: 400px; height: 400px;
+    bottom: 0; left: 10%;
+    background: rgba(201,168,76,0.08);
+  }
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background: var(--accent);
+  }
+  .hero-h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(3rem, 7vw, 6rem);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+    max-width: 900px;
+    position: relative;
+    z-index: 1;
+    margin-bottom: 2rem;
+  }
+  .hero-h1 em {
+    font-style: normal;
+    color: var(--accent);
+    position: relative;
+  }
+  .hero-h1 em::after {
+    content: '';
+    position: absolute;
+    bottom: 4px;
+    left: 0; right: 0;
+    height: 3px;
+    background: var(--accent);
+    border-radius: 2px;
+  }
+  .hero-bottom {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-sub {
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--ink-2);
+    line-height: 1.6;
+    max-width: 400px;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-shrink: 0; }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--accent);
+    color: var(--white);
+    padding: 0.875rem 1.75rem;
+    border-radius: 100px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.2s;
+    border: 1.5px solid var(--accent);
+  }
+  .btn-primary:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+    transform: translateY(-1px);
+  }
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: transparent;
+    color: var(--ink);
+    padding: 0.875rem 1.75rem;
+    border-radius: 100px;
+    font-size: 0.9375rem;
+    font-weight: 400;
+    text-decoration: none;
+    transition: all 0.2s;
+    border: 1.5px solid var(--border-strong);
+  }
+  .btn-ghost:hover {
+    border-color: var(--ink);
+    transform: translateY(-1px);
+  }
+  .hero-scroll {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    z-index: 1;
+    animation: bounce 2s infinite;
+  }
+  .hero-scroll::after {
+    content: '';
+    width: 1px;
+    height: 40px;
+    background: var(--ink-3);
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(5px); }
+  }
+
+  /* MARQUEE */
+  .marquee-wrap {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 1rem 0;
+    background: var(--ink);
+  }
+  .marquee-track {
+    display: inline-flex;
+    gap: 0;
+    animation: marquee 20s linear infinite;
+  }
+  .marquee-item {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--paper);
+    padding: 0 2.5rem;
+    opacity: 0.7;
+  }
+  .marquee-item.accent { color: var(--accent-2); opacity: 1; }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* SECTION BASE */
+  section { padding: 6rem 2.5rem; }
+  .section-tag {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 1rem;
+  }
+  .section-h2 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+
+  /* USP SECTION */
+  .usp {
+    background: var(--ink);
+    color: var(--white);
+  }
+  .usp-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .usp .section-tag { color: var(--accent-2); }
+  .usp .section-h2 { color: var(--white); }
+  .usp-desc {
+    font-size: 1rem;
+    font-weight: 300;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 2rem;
+  }
+  .usp-visual {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 0 60px rgba(232,80,10,0.15);
+  }
+  .usp-visual iframe {
+    display: block;
+    width: 100%;
+    height: 380px;
+    border: none;
+  }
+  .tour-badge {
+    position: absolute;
+    top: 14px; left: 14px;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 100px;
+    background: rgba(232,80,10,0.85);
+    color: var(--white);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    pointer-events: none;
+    z-index: 10;
+  }
+  .tour-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--white);
+    animation: pulse-dot 1.5s infinite;
+  }
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  /* TOUR SECTION */
+  .tour-section {
+    background: var(--paper);
+    padding: 6rem 2.5rem;
+  }
+  .tour-wrap {
+    margin-top: 2.5rem;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--border-strong);
+    position: relative;
+  }
+  .tour-wrap iframe {
+    display: block;
+    width: 100%;
+    height: 600px;
+    border: none;
+  }
+  .tour-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.5rem;
+    background: var(--white);
+    border-top: 1px solid var(--border);
+  }
+  .tour-meta-left {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.8125rem;
+    color: var(--ink-2);
+  }
+  .tour-live-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulse-dot 1.5s infinite;
+  }
+  .tour-meta-right {
+    font-size: 0.75rem;
+    color: var(--ink-3);
+  }
+  .tour-fallback {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    background: #0e0e0e;
+    height: 600px;
+    text-align: center;
+    padding: 2rem;
+  }
+  .tour-fallback p {
+    font-size: 0.875rem;
+    color: rgba(255,255,255,0.45);
+    max-width: 280px;
+    line-height: 1.6;
+  }
+  .tour-fallback a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--accent);
+    color: #fff;
+    padding: 0.75rem 1.5rem;
+    border-radius: 100px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .usp-visual .tour-fallback { height: 380px; }
+
+  /* SVG furniture placeholders */
+  .room-svg { width: 100%; height: 100%; }
+
+  /* PACKAGES */
+  .packages { background: var(--white); }
+  .packages-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 3rem;
+  }
+  .pkg-card {
+    background: var(--white);
+    padding: 2rem 1.75rem;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    transition: background 0.2s;
+  }
+  .pkg-card:last-child { border-right: none; }
+  .pkg-card:hover { background: var(--paper); }
+  .pkg-card.highlight { background: var(--ink); }
+  .pkg-card.highlight:hover { background: #1a1a1a; }
+  .pkg-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    margin-bottom: 1.5rem;
+  }
+  .pkg-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.125rem;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 0.25rem;
+  }
+  .pkg-card.highlight .pkg-name { color: var(--white); }
+  .pkg-price {
+    font-size: 1.75rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    margin-bottom: 0.25rem;
+    font-family: 'Syne', sans-serif;
+  }
+  .pkg-card.highlight .pkg-price { color: var(--white); }
+  .pkg-billing {
+    font-size: 0.75rem;
+    color: var(--ink-3);
+    margin-bottom: 1.75rem;
+  }
+  .pkg-card.highlight .pkg-billing { color: rgba(255,255,255,0.4); }
+  .pkg-divider {
+    height: 1px;
+    background: var(--border);
+    margin-bottom: 1.5rem;
+  }
+  .pkg-card.highlight .pkg-divider { background: rgba(255,255,255,0.1); }
+  .pkg-features { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; flex: 1; }
+  .pkg-features li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.625rem;
+    font-size: 0.8125rem;
+    font-weight: 300;
+    color: var(--ink-2);
+    line-height: 1.4;
+  }
+  .pkg-card.highlight .pkg-features li { color: rgba(255,255,255,0.65); }
+  .feat-check {
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: rgba(14,14,14,0.06);
+    flex-shrink: 0;
+    margin-top: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+  }
+  .pkg-card.highlight .feat-check { background: rgba(255,255,255,0.1); }
+  .feat-check.yes { background: rgba(232,80,10,0.12); color: var(--accent); }
+  .feat-badge {
+    display: inline-block;
+    font-size: 0.625rem;
+    padding: 1px 6px;
+    border-radius: 3px;
+    background: rgba(201,168,76,0.15);
+    color: #7a5e1a;
+    font-weight: 500;
+    vertical-align: middle;
+    margin-left: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .pkg-cta {
+    display: block;
+    text-align: center;
+    margin-top: 2rem;
+    padding: 0.625rem 1rem;
+    border-radius: 100px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    text-decoration: none;
+    border: 1.5px solid var(--border-strong);
+    color: var(--ink);
+    transition: all 0.2s;
+  }
+  .pkg-card.highlight .pkg-cta {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--white);
+  }
+  .pkg-cta:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--white);
+  }
+  .pkg-card.highlight .pkg-cta:hover { background: var(--accent-2); border-color: var(--accent-2); }
+
+  /* HOW IT WORKS */
+  .how { background: var(--paper); }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 3rem;
+  }
+  .step {
+    padding: 2.5rem 2rem;
+    background: var(--white);
+    border-right: 1px solid var(--border);
+    position: relative;
+  }
+  .step:last-child { border-right: none; }
+  .step-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--border);
+    letter-spacing: -0.04em;
+    line-height: 1;
+    margin-bottom: 1.5rem;
+  }
+  .step-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.02em;
+  }
+  .step-desc { font-size: 0.8125rem; color: var(--ink-3); line-height: 1.6; font-weight: 300; }
+
+  /* CONTACT */
+  .contact {
+    background: var(--ink);
+    text-align: center;
+  }
+  .contact .section-tag { color: rgba(255,255,255,0.3); }
+  .contact .section-h2 { color: var(--white); max-width: 700px; margin-left: auto; margin-right: auto; }
+  .contact-sub {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.4);
+    max-width: 480px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.6;
+    font-weight: 300;
+  }
+  .contact-actions { display: flex; justify-content: center; gap: 1rem; }
+  .btn-wa {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: #25D366;
+    color: var(--white);
+    padding: 0.875rem 1.75rem;
+    border-radius: 100px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .btn-wa:hover { background: #1ebe5d; transform: translateY(-1px); }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 2rem 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .footer-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.25rem;
+    letter-spacing: -0.03em;
+    color: rgba(255,255,255,0.3);
+    text-decoration: none;
+  }
+  .footer-logo span { color: var(--accent); opacity: 0.6; }
+  .footer-copy {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.2);
+  }
+
+  /* ANIMATIONS */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s, transform 0.7s;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.25rem; }
+    .nav-links { display: none; }
+    .hero { padding: 0 1.25rem 4rem; }
+    .hero-h1 { font-size: clamp(2.5rem, 10vw, 4rem); }
+    .hero-bottom { flex-direction: column; align-items: flex-start; }
+    section { padding: 4rem 1.25rem; }
+    .usp-inner { grid-template-columns: 1fr; }
+    .usp-visual iframe { height: 260px; }
+    .tour-wrap iframe { height: 340px; }
+    .tour-meta { flex-direction: column; align-items: flex-start; gap: 4px; }
+    .packages-grid { grid-template-columns: 1fr 1fr; }
+    .pkg-card { border-right: none; border-bottom: 1px solid var(--border); }
+    .pkg-card:nth-child(odd) { border-right: 1px solid var(--border); }
+    .pkg-card:nth-last-child(-n+2) { border-bottom: none; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .step:nth-child(even) { border-right: none; }
+    .step:nth-last-child(-n+2) { border-bottom: none; }
+    .step { border-bottom: 1px solid var(--border); }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="logo">Vivid<span>.</span></a>
+  <div class="nav-links">
+    <a href="#layanan">Layanan</a>
+    <a href="#tour">Virtual Tour</a>
+    <a href="#paket">Paket</a>
+    <a href="#cara-kerja">Cara Kerja</a>
+    <a href="#kontak" class="nav-cta">Mulai Sekarang</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <div class="hero-bg-circle c1"></div>
+    <div class="hero-bg-circle c2"></div>
+  </div>
+  <div class="hero-tag">Visual Content · Surabaya</div>
+  <h1 class="hero-h1">
+    Properti & Bisnis<br>
+    Terlihat <em>Hidup</em><br>
+    Sebelum Dijual
+  </h1>
+  <div class="hero-bottom">
+    <p class="hero-sub">
+      Virtual tour 360°, video promosi dengan AI furniture visualization, 3D logo, dan landing page — semua dalam satu paket.
+    </p>
+    <div class="hero-actions">
+      <a href="#paket" class="btn-primary">Lihat Paket →</a>
+      <a href="#kontak" class="btn-ghost">Konsultasi Gratis</a>
+    </div>
+  </div>
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Virtual Tour 360°</span>
+    <span class="marquee-item accent">✦</span>
+    <span class="marquee-item">AI Furniture Visualization</span>
+    <span class="marquee-item accent">✦</span>
+    <span class="marquee-item">3D Logo in Motion</span>
+    <span class="marquee-item accent">✦</span>
+    <span class="marquee-item">Landing Page</span>
+    <span class="marquee-item accent">✦</span>
+    <span class="marquee-item">Sales Kit Properti</span>
+    <span class="marquee-item accent">✦</span>
+    <span class="marquee-item">Ads Management</span>
+    <span class="marquee-item accent">✦</span>
+    <span class="marquee-item">Virtual Tour 360°</span>
+    <span class="marquee-item accent">✦</span>
+    <span class="marquee-item">AI Furniture Visualization</span>
+    <span class="marquee-item accent">✦</span>
+    <span class="marquee-item">3D Logo in Motion</span>
+    <span class="marquee-item accent">✦</span>
+    <span class="marquee-item">Landing Page</span>
+    <span class="marquee-item accent">✦</span>
+    <span class="marquee-item">Sales Kit Properti</span>
+    <span class="marquee-item accent">✦</span>
+    <span class="marquee-item">Ads Management</span>
+    <span class="marquee-item accent">✦</span>
+  </div>
+</div>
+
+<!-- USP -->
+<section class="usp" id="layanan">
+  <div class="usp-inner fade-in">
+    <div>
+      <div class="section-tag">Keunggulan Utama</div>
+      <h2 class="section-h2">Ruangan Kosong Jadi Inspirasi Nyata</h2>
+      <p class="usp-desc">
+        Kebanyakan video properti menampilkan ruangan kosong yang sulit dibayangkan. Vivid menambahkan layer AI visualization — setiap ruangan ditampilkan dalam dua kondisi: kosong dan terfurnish — sehingga calon pembeli langsung melihat potensinya.
+      </p>
+      <a href="#paket" class="btn-primary" style="display:inline-flex;">Lihat di Sales Kit →</a>
+    </div>
+    <div class="usp-visual">
+      <div class="tour-badge">Virtual Tour 360° Live</div>
+      <iframe id="tour-usp" name="PAL'S Carwash & Cafe"
+        src="https://tour.panoee.net/iframe/vivid-pals-carwash"
+        frameBorder="0" width="100%" height="380px" scrolling="no"
+        allowvr="yes"
+        allow="vr; xr; accelerometer; gyroscope; autoplay;"
+        allowFullScreen="false"
+        webkitallowfullscreen="false"
+        mozallowfullscreen="false"
+        loading="eager">
+      </iframe>
+      <div class="tour-fallback" id="fallback-usp">
+        <p>Virtual Tour tidak dapat dimuat di sini.<br>Buka langsung untuk pengalaman penuh.</p>
+        <a href="https://tour.panoee.net/vivid-pals-carwash" target="_blank">Buka Virtual Tour →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FULL TOUR SECTION -->
+<section class="tour-section" id="tour">
+  <div class="section-tag fade-in">Contoh Hasil Nyata</div>
+  <h2 class="section-h2 fade-in">Lihat Sendiri Kualitas<br>Virtual Tour 360° Vivid</h2>
+  <div class="tour-wrap fade-in">
+    <iframe id="tour-embeded" name="PAL'S Carwash & Cafe"
+      src="https://tour.panoee.net/iframe/vivid-pals-carwash"
+      frameBorder="0" width="100%" height="600px" scrolling="no"
+      allowvr="yes"
+      allow="vr; xr; accelerometer; gyroscope; autoplay;"
+      allowFullScreen="false"
+      webkitallowfullscreen="false"
+      mozallowfullscreen="false"
+      loading="eager">
+    </iframe>
+    <div class="tour-fallback" id="fallback-main">
+      <p>Virtual Tour tidak dapat ditampilkan karena halaman dibuka dari file lokal.<br><br>Deploy ke GitHub Pages atau buka link di bawah untuk melihat tour secara langsung.</p>
+      <a href="https://tour.panoee.net/vivid-pals-carwash" target="_blank">Buka Virtual Tour →</a>
+    </div>
+    <div class="tour-meta">
+      <div class="tour-meta-left">
+        <div class="tour-live-dot"></div>
+        <span>Virtual Tour 360° · PAL'S Carwash & Cafe · Powered by Panoee</span>
+      </div>
+      <div class="tour-meta-right">Gunakan mouse atau sentuh layar untuk menjelajahi ruangan</div>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section class="packages" id="paket">
+  <div class="section-tag fade-in">Paket Layanan</div>
+  <h2 class="section-h2 fade-in">Pilih yang Sesuai<br>Kebutuhan Bisnis Kamu</h2>
+  <div class="packages-grid fade-in">
+
+    <!-- Starter -->
+    <div class="pkg-card">
+      <div class="pkg-dot" style="background:#888;"></div>
+      <div class="pkg-name">Starter</div>
+      <div class="pkg-price">Rp 1,5 jt</div>
+      <div class="pkg-billing">one-time project</div>
+      <div class="pkg-divider"></div>
+      <ul class="pkg-features">
+        <li><span class="feat-check yes">✓</span> Virtual Tour 360°</li>
+        <li><span class="feat-check yes">✓</span> 3D Logo in Motion</li>
+        <li><span class="feat-check yes">✓</span> GitHub Page (dasar)</li>
+      </ul>
+      <a href="#kontak" class="pkg-cta">Mulai →</a>
+    </div>
+
+    <!-- Landing Page -->
+    <div class="pkg-card highlight">
+      <div class="pkg-dot" style="background:#e8500a;"></div>
+      <div class="pkg-name">Landing Page</div>
+      <div class="pkg-price">Rp 3 jt</div>
+      <div class="pkg-billing">one-time project</div>
+      <div class="pkg-divider"></div>
+      <ul class="pkg-features">
+        <li><span class="feat-check yes">✓</span> Semua di Starter</li>
+        <li><span class="feat-check yes">✓</span> Short Promo Video</li>
+        <li><span class="feat-check yes">✓</span> Landing Page lengkap</li>
+        <li><span class="feat-check yes">✓</span> Peta & rute lokasi</li>
+        <li><span class="feat-check yes">✓</span> CTA WhatsApp</li>
+      </ul>
+      <a href="#kontak" class="pkg-cta">Pilih Ini →</a>
+    </div>
+
+    <!-- Sales Kit -->
+    <div class="pkg-card">
+      <div class="pkg-dot" style="background:#c9a84c;"></div>
+      <div class="pkg-name">Sales Kit</div>
+      <div class="pkg-price">Rp 5,5 jt</div>
+      <div class="pkg-billing">one-time project</div>
+      <div class="pkg-divider"></div>
+      <ul class="pkg-features">
+        <li><span class="feat-check yes">✓</span> Semua di Landing Page</li>
+        <li><span class="feat-check yes">✓</span> Video + <span class="feat-badge">AI Furniture</span></li>
+        <li><span class="feat-check yes">✓</span> Galeri foto lengkap</li>
+        <li><span class="feat-check yes">✓</span> Nearby landmarks</li>
+        <li><span class="feat-check yes">✓</span> Tabel unit & FAQ</li>
+      </ul>
+      <a href="#kontak" class="pkg-cta">Mulai →</a>
+    </div>
+
+    <!-- Enterprise -->
+    <div class="pkg-card">
+      <div class="pkg-dot" style="background:#534AB7;"></div>
+      <div class="pkg-name">Enterprise</div>
+      <div class="pkg-price" style="font-size:1.35rem;">Rp 5,5 jt</div>
+      <div class="pkg-billing">setup + Rp 2 jt/bulan</div>
+      <div class="pkg-divider"></div>
+      <ul class="pkg-features">
+        <li><span class="feat-check yes">✓</span> Semua di Sales Kit</li>
+        <li><span class="feat-check yes">✓</span> Ads Instagram & TikTok</li>
+        <li><span class="feat-check yes">✓</span> Setup & targeting campaign</li>
+        <li><span class="feat-check yes">✓</span> Monthly report performa</li>
+        <li><span class="feat-check yes">✓</span> 2x konten refresh/bulan</li>
+      </ul>
+      <a href="#kontak" class="pkg-cta">Hubungi Kami →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="cara-kerja">
+  <div class="section-tag fade-in">Cara Kerja</div>
+  <h2 class="section-h2 fade-in">Dari Brief ke Aset Digital<br>dalam 5 Hari</h2>
+  <div class="steps fade-in">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-title">Brief & Survey</div>
+      <div class="step-desc">Kami pelajari properti atau bisnis kamu, tentukan angle terbaik, dan jadwalkan sesi pengambilan gambar.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-title">Produksi</div>
+      <div class="step-desc">Pengambilan Virtual Tour 360°, rekam footage video, dan generate AI furniture visualization per ruangan.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-title">Editing & Review</div>
+      <div class="step-desc">Edit penuh dengan After Effects, 3D logo, dan build landing page. Kamu review dan approve hasilnya.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-title">Deliver & Launch</div>
+      <div class="step-desc">Semua file diserahkan. Landing page live di GitHub. Untuk Enterprise, campaign iklan langsung aktif.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="kontak">
+  <div class="section-tag fade-in">Mulai Sekarang</div>
+  <h2 class="section-h2 fade-in">Siap Membuat Properti<br>atau Bisnis Kamu Terlihat Vivid?</h2>
+  <p class="contact-sub fade-in">Konsultasi gratis, tidak ada commitment. Ceritakan project kamu dan kami bantu tentukan paket yang tepat.</p>
+  <div class="contact-actions fade-in">
+    <a href="https://wa.me/628XXXXXXXXXX?text=Halo%20Vivid%2C%20saya%20tertarik%20dengan%20layanan%20visual%20content" class="btn-wa" target="_blank">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Chat WhatsApp
+    </a>
+    <a href="mailto:hello@vivid.id" class="btn-ghost" style="border-color: rgba(255,255,255,0.15); color: rgba(255,255,255,0.6);">Email Kami</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="footer-logo">Vivid<span>.</span></a>
+  <span class="footer-copy">© 2025 Vivid · Surabaya, Indonesia</span>
+</footer>
+
+<script>
+  // Scroll nav
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Fade in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Detect iframe CSP block — show fallback if load fails
+  function checkIframe(iframeId, fallbackId) {
+    var iframe = document.getElementById(iframeId);
+    var fallback = document.getElementById(fallbackId);
+    if (!iframe || !fallback) return;
+    var timer = setTimeout(function() {
+      try {
+        var doc = iframe.contentDocument || iframe.contentWindow.document;
+        if (!doc || doc.URL === 'about:blank') throw new Error('blocked');
+      } catch(e) {
+        iframe.style.display = 'none';
+        fallback.style.display = 'flex';
+      }
+    }, 3000);
+    iframe.addEventListener('load', function() {
+      clearTimeout(timer);
+      try {
+        var doc = iframe.contentDocument || iframe.contentWindow.document;
+        if (!doc || doc.body === null) throw new Error('blocked');
+      } catch(e) {
+        iframe.style.display = 'none';
+        fallback.style.display = 'flex';
+      }
+    });
+    iframe.addEventListener('error', function() {
+      clearTimeout(timer);
+      iframe.style.display = 'none';
+      fallback.style.display = 'flex';
+    });
+  }
+  checkIframe('tour-usp', 'fallback-usp');
+  checkIframe('tour-embeded', 'fallback-main');
+
+ — enables gyroscope on mobile
+  var pano_iframe_name = "tour-embeded";
+  window.addEventListener("devicemotion", function(e) {
+    var iframe = document.getElementById(pano_iframe_name);
+    if (iframe) iframe.contentWindow.postMessage({
+      type: "devicemotion",
+      deviceMotionEvent: {
+        acceleration: { x: e.acceleration.x, y: e.acceleration.y, z: e.acceleration.z },
+        accelerationIncludingGravity: { x: e.accelerationIncludingGravity.x, y: e.accelerationIncludingGravity.y, z: e.accelerationIncludingGravity.z },
+        rotationRate: { alpha: e.rotationRate.alpha, beta: e.rotationRate.beta, gamma: e.rotationRate.gamma },
+        interval: e.interval,
+        timeStamp: e.timeStamp
+      }
+    }, "*");
+  });
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
